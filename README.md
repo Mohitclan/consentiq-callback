@@ -5,8 +5,8 @@ financial product and check they understood it (RBI/2026-27/115 ¶85Y). ConsentI
 **Gemini Live** voice agent in Hindi, English or Hinglish: it says it is an AI, does a soft identity check (no OTP or
 account numbers), asks *"What were you told?"*, corrects false beliefs only from the policy record, and asks the
 customer to **explain the product back** in their own words. **Rules in code** flag possible mis-selling, a **second
-Gemini pass must agree**, and a **human officer decides**. A **Callback Planner** agent (ADK, Agent Runtime, Gemini
-Enterprise) picks the risk-weighted sample and hands it to the voice agent over **A2A**.
+Gemini pass must agree**, and a **human officer decides**. A **Callback Planner** agent (ADK, deployed on Vertex AI Agent
+Runtime; Gemini Enterprise registration script included) picks the risk-weighted sample and hands it to the voice agent over **A2A**.
 
 > Team **we build the future** · Mohit Kumar (lead, voice agent) · Raj Gupta (data, rules, cost) · Mohd. Abdullah Meraj
 > (planner, A2A, officer flow) · Purab Negi (UI, simulator, video) · PS03 – Customer & Frontline Voice Agents.
@@ -15,7 +15,7 @@ Enterprise) picks the risk-weighted sample and hands it to the voice agent over 
 
 ```mermaid
 flowchart LR
-  A[Analyst / Officer<br/>Gemini Enterprise] --> P[Callback Planner<br/>ADK agent · Agent Runtime]
+  A[Analyst / Officer<br/>ADK web · Gemini Enterprise next] --> P[Callback Planner<br/>ADK agent · Agent Runtime]
   P -- "A2A: campaign {policy_ids}" --> V[Voice agent service · Cloud Run]
   V -- "Gemini Live (native audio)" --> C((Customer<br/>browser call))
   V -- "tools: policy facts, identity,<br/>beliefs, free-look, call-back" --> T[(Policy records<br/>versioned fact sheets)]
@@ -53,7 +53,7 @@ calling hours and DND scrubbing, TRAI-registered outbound numbers, call recordin
 ## 1. The idea in one paragraph
 
 **ConsentIQ Callback** is a Gemini Live voice agent that runs the **RBI-mandated 30-day post-sale feedback call** for banks. From **1 Jan 2027**, RBI (RBI/2026-27/115, **¶85Y**) requires every bank to seek feedback within 30 days of selling any financial product — via call-backs or surveys by a team independent of sales — to confirm the customer understood its features and risks, with a half-yearly report; **¶85Z**: where mis-selling is established the bank refunds the full amount.
-A service-quality analyst starts a campaign in **Gemini Enterprise**; a **Callback Planner** agent (ADK, Agent Runtime) draws a seeded, risk-weighted sample and hands it over **A2A** to a **Callback Voice Agent** (ADK `run_live` + Gemini Live native audio) that calls each customer in Hindi, English or mid-sentence Hinglish. The agent says it is an AI from the bank, does a **soft identity check** (name, product, purchase month — no codes), asks *"What were you told?"*, corrects false beliefs only from the customer's **policy record + verified fact sheet**, and runs a **teach-back** on 3 key facts. **Rules in code** flag a dispute only when the live capture and a post-call Gemini Flash pass agree; an **officer approves a refund review in Gemini Enterprise** (the model never approves). Every case gets an audit pack and feeds the half-yearly report.
+A service-quality analyst starts a campaign by chatting with the planner (ADK web today; a Gemini Enterprise app is the next step); a **Callback Planner** agent (ADK, Agent Runtime) draws a seeded, risk-weighted sample and hands it over **A2A** to a **Callback Voice Agent** (ADK `run_live` + Gemini Live native audio) that calls each customer in Hindi, English or mid-sentence Hinglish. The agent says it is an AI from the bank, does a **soft identity check** (name, product, purchase month — no codes), asks *"What were you told?"*, corrects false beliefs only from the customer's **policy record + verified fact sheet**, and runs a **teach-back** on 3 key facts. **Rules in code** flag a dispute only when the live capture and a post-call Gemini Flash pass agree; an **officer approves a refund review** with an explicit confirmation step (the model never approves). Every case gets an audit pack and feeds the half-yearly report.
 
 **Why this idea:** dated regulatory mandate (clear buyer + "why now"), human story (88-year-old sold an annuity; ₹1 crore IRDAI fine), voice is essential (a spoken teach-back tests understanding — an SMS tick can't), deep Google stack (Gemini Live, ADK, Agent Runtime, A2A, Gemini Enterprise), and it beat 12 alternative ideas in a judged tournament (see `docs/research/Idea_Tournament_75.md`).
 
