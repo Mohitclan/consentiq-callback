@@ -1,0 +1,21 @@
+# Hack2skill idea submission – form text (ConsentIQ Callback, v15)
+
+Challenge: PS03 – Customer & Frontline Voice Agents
+Deck: ConsentIQ_Callback_BuildWithGemini_v15.pdf
+Taken forward for evaluation: Yes
+
+## What is your Idea about? (Explain your solution)  (1002/1024)
+
+ConsentIQ Callback is a Gemini Live voice agent that runs the RBI-mandated 30-day post-sale feedback call for banks. A service-quality analyst starts a campaign in Gemini Enterprise (e.g. "run last week's ULIP callbacks, all customers 60+"). A Callback Planner agent draws an auditable, risk-weighted sample and hands it over A2A to a voice agent that calls each customer (in production from the bank's 1600-series number) in Hindi, English or mid-sentence Hinglish. The agent says it is an AI from the bank, does a soft identity check (name, product, purchase month - no codes or secrets), asks "What were you told?", corrects false beliefs only from the customer's own policy record and a verified fact sheet, and runs a teach-back on 3 key facts. Rules in code flag disputes only when live capture and a post-call check agree. An officer reviews flagged cases in Gemini Enterprise and approves a refund review; the model never approves. Each case gets an audit pack and feeds the half-yearly report.
+
+## What problem are you trying to solve?  (943/1024)
+
+Banks often mis-sell insurance and investment products to senior customers with claims like "it's just like an FD, 8% guaranteed". Life insurers logged 26,667 unfair-business-practice complaints in FY25 (+14%), and IRDAI fined an insurer Rs 1 crore after an 88-year-old was sold an annuity at a bank branch. From 1 Jan 2027, RBI (RBI/2026-27/115, para 85Y) requires every bank to seek customer feedback within 30 days of selling any financial product, by call-backs or surveys run by a team independent of sales, to confirm customers understood its features and risks, with a half-yearly report. Where mis-selling is established, the bank must refund the full amount (para 85Z). Today this means manual calls at Rs 50-100 each, scripted yes/no questions that never test understanding, no link back to the RM or branch, and a report built by hand. An SMS tick cannot show understanding, so problems surface only later as refunds and complaints.
+
+## Technology Stack being used  (953/1024)
+
+Gemini Live API (native-audio speech-to-speech model) for real-time Hinglish calls with barge-in and tool calling; Agent Development Kit (ADK) for both agents (run_live voice agent + Callback Planner); Agent Runtime hosting the Planner, registered as a custom agent in the Gemini Enterprise app (analyst and officer workspace, ADK web UI as fallback); A2A protocol from Planner to voice agent (campaign task with per-call results via push notifications; disputes handled as cases by the Planner); Gemini Flash post-call audio pass for independent extraction; Firestore (policy records, flags, versioned fact sheets, audit packs); Cloud Run voice bridge in us-central1 with Cloud Tasks pacing; Vertex AI Search over Key Facts Documents and RBI text and BigQuery RM patterns as stretch; Exotel AgentStream for the phone leg and a browser call for the demo; DLT SMS / WhatsApp for pre-notice. Sampling, identity, rules and approvals are deterministic code.
+
+## Impact of your solution  (958/1024)
+
+Gives banks a practical way to meet RBI para 85Y from 1 Jan 2027 and to catch confusion while it can still be fixed. Senior customers get a respectful call in their own language that checks real understanding, tells them their free-look days and connects them to a human officer. Problems found inside the free-look window are settled early by cancellation or re-explanation, instead of a later complaint with compensation, ombudsman handling and penalty exposure. Service-quality and compliance teams get auditable samples, per-case evidence (consent, verbatim quotes, policy facts used, rule fired, officer decision), an auto-drafted half-yearly report and RM/branch coaching signals. Modelled AI and telephony cost is Rs 22-45 per completed call (target Rs 15-20 after compression), priced at Rs 45 per audit-ready case versus Rs 50-100 for a manual verification call. AI disclosure, no codes or account numbers asked, and every refund decided by a human.

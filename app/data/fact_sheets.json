@@ -1,0 +1,72 @@
+{
+ "_note": "SYNTHETIC, versioned product fact sheets (WP2). Never present these as a real insurer's or AMC's terms.",
+ "fact_sheets": {
+  "ULIP-SW": {
+   "product_name": "Secure Wealth ULIP",
+   "product_type": "ULIP",
+   "version": "FS-ULIP-SW-2026.2",
+   "effective_from": "2026-07-01",
+   "guaranteed": false,
+   "lock_in_years": 5,
+   "term_years": 10,
+   "free_look_days": 30,
+   "eligible_age": {
+    "min": 18,
+    "max": 79
+   },
+   "returns": "Returns are market-linked and NOT guaranteed; the fund value can go down.",
+   "lockin": "Money is locked in for 5 years; no withdrawal before the end of year 5.",
+   "charges": "Premium allocation charge (year 1: 6%), policy administration charge, mortality charge and a 1.35% yearly fund management charge are deducted.",
+   "charges_list": [
+    "premium allocation",
+    "policy administration",
+    "mortality",
+    "fund management 1.35% p.a."
+   ],
+   "surrender": "Surrender in the first 5 years moves the money to a discontinued fund, paid out only after year 5."
+  },
+  "ANN-JI": {
+   "product_name": "Jeevan Income Annuity",
+   "product_type": "ANNUITY",
+   "version": "FS-ANN-JI-2026.1",
+   "effective_from": "2026-04-01",
+   "guaranteed": true,
+   "lock_in_years": null,
+   "term_years": null,
+   "free_look_days": 30,
+   "eligible_age": {
+    "min": 40,
+    "max": 90
+   },
+   "returns": "The pension amount is fixed at purchase and paid for life.",
+   "lockin": "The purchase price is not paid back as a lump sum; it buys a lifelong pension (no surrender).",
+   "charges": "Charges are built into the annuity rate; there is no separate yearly fee.",
+   "charges_list": [
+    "built into the annuity rate"
+   ],
+   "surrender": "No surrender; on death the purchase price goes to the nominee (return-of-purchase-price option)."
+  },
+  "MF-BAF": {
+   "product_name": "Balanced Advantage Fund",
+   "product_type": "MUTUAL_FUND",
+   "version": "FS-MF-BAF-2026.3",
+   "effective_from": "2026-09-01",
+   "guaranteed": false,
+   "lock_in_years": 0,
+   "term_years": null,
+   "free_look_days": null,
+   "eligible_age": {
+    "min": 18,
+    "max": null
+   },
+   "returns": "Returns depend on the market and are NOT guaranteed.",
+   "lockin": "No lock-in; units can be redeemed any working day. A 1% exit load applies if redeemed within 1 year.",
+   "charges": "An expense ratio of 1.7% a year (regular plan) is charged; 1% exit load within the first year.",
+   "charges_list": [
+    "expense ratio 1.7% p.a.",
+    "exit load 1% within 1 year"
+   ],
+   "surrender": "Redeem any working day; money in 3 working days."
+  }
+ }
+}

@@ -1,0 +1,4 @@
+-r app/planner/requirements.txt
+pytest>=8
+numpy>=2.0
+websockets>=13

@@ -1,0 +1,55 @@
+{
+  "_note": "SCRIPTED results for the MOCK voice agent (stand-in for WP1 until the real Gemini Live agent is wired). Policies not listed here end CONFIRMED. All quotes are invented test lines.",
+  "calls": {
+    "POL-26005": {
+      "outcome": "POSSIBLE_DISPUTE",
+      "language": "hinglish",
+      "beliefs": [{"slot": "belief_guaranteed", "value": "true"}, {"slot": "understood_lockin", "value": "false"}],
+      "quotes": ["RM ne bola tha FD jaisa hai, 8% guaranteed milega", "Lock-in ke baare mein kuch nahi bataya"],
+      "rule_ids": ["BELIEF_GUARANTEED"],
+      "post_call_check": {"agrees": true, "model": "gemini-flash (post-call pass)"}
+    },
+    "POL-26008": {
+      "outcome": "POSSIBLE_DISPUTE",
+      "language": "english",
+      "beliefs": [{"slot": "liquidity_need_months", "value": "12"}, {"slot": "understood_lockin", "value": "false"}],
+      "quotes": ["I need this money next year for my daughter's wedding", "Nobody told me about five years"],
+      "rule_ids": ["NEED_LT_LOCKIN"],
+      "post_call_check": {"agrees": true, "model": "gemini-flash (post-call pass)"}
+    },
+    "POL-26011": {
+      "outcome": "CONFUSED",
+      "language": "hinglish",
+      "beliefs": [{"slot": "understood_charges", "value": "false"}],
+      "quotes": ["Charges? Mujhe laga koi charge nahi hai"],
+      "rule_ids": [],
+      "post_call_check": {"agrees": true, "model": "gemini-flash (post-call pass)"}
+    },
+    "POL-26012": {"outcome": "REFUSED", "language": "hindi", "beliefs": [], "quotes": ["Abhi baat nahi karni"], "rule_ids": []},
+    "POL-26014": {
+      "outcome": "POSSIBLE_DISPUTE",
+      "language": "hindi",
+      "beliefs": [{"slot": "belief_guaranteed", "value": "unclear"}],
+      "quotes": ["Shayad bola tha return pakka hai... yaad nahi"],
+      "rule_ids": ["BELIEF_GUARANTEED"],
+      "post_call_check": {"agrees": false, "model": "gemini-flash (post-call pass)", "note": "post-call pass heard 'not sure', not a guarantee claim"}
+    },
+    "POL-26015": {"outcome": "UNREACHED", "beliefs": [], "quotes": [], "rule_ids": []},
+    "POL-26017": {
+      "outcome": "HUMAN_REVIEW",
+      "language": "hinglish",
+      "beliefs": [{"slot": "understood_lockin", "value": "true"}],
+      "quotes": ["Beta, aap insaan se baat karwa do, mujhe officer se baat karni hai"],
+      "rule_ids": [],
+      "callback_booked": true
+    },
+    "POL-26020": {
+      "outcome": "POSSIBLE_DISPUTE",
+      "language": "hindi",
+      "beliefs": [{"slot": "belief_guaranteed", "value": "true"}],
+      "quotes": ["Mujhe bola pension jaisa guaranteed paisa milega har mahine"],
+      "rule_ids": ["BELIEF_GUARANTEED", "AGE_OUT_OF_BAND"],
+      "post_call_check": {"agrees": true, "model": "gemini-flash (post-call pass)"}
+    }
+  }
+}

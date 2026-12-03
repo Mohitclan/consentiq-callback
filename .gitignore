@@ -1,0 +1,28 @@
+.env
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+prototype/spike/results/
+tools/deck/render_*/
+tools/deck/_gen.py
+
+# ConsentIQ prototype runtime output (SQLite, reports, audit packs)
+var/
+.pytest_cache/
+app/planner/.env
+
+# WP4 eval: run outputs and local noise previews
+eval/results/
+eval/audio/noise_preview_*.wav
+
+# cloud deploy state (URLs, store token) – never commit
+.cloud.env
+.cloud.env.tmp
+.cloud_planner_deploy.log
+.cloud_setup.log
+.cloud_voice_redeploy.log
+.eval_*.log
+.adkweb.log

@@ -1,0 +1,14 @@
+{
+ "_note": "Prices used by `python -m app.tools.cost`. Set verified=true ONLY after checking the official pages on the day you quote them. Until then every report is marked UNVERIFIED.",
+ "verified": false,
+ "checked_on": null,
+ "usd_inr": 85.0,
+ "models": {
+  "live_native_audio": {"usd_per_1m_input": 3.0, "usd_per_1m_output": 12.0,
+    "source": "ai.google.dev/gemini-api/docs/pricing and cloud.google.com/vertex-ai/generative-ai/pricing (Live API, native audio: audio in / audio out rows)"},
+  "post_call_flash": {"usd_per_1m_input": 0.30, "usd_per_1m_output": 2.50,
+    "source": "same pages, gemini-2.5-flash text rows"}
+ },
+ "telephony": {"inr_per_min": null, "provider": "Exotel (or Knowlarity / Plivo India)",
+   "source": "put the per-minute outbound quote you receive here; leave null until you have it"}
+}

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ConsentIQ Callback</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="mast">
+    <a class="mark" href="#" aria-label="ConsentIQ Callback">
+      <span class="mark-a">Consent<em>IQ</em></span>
+      <span class="mark-b">Callback</span>
+    </a>
+    <p class="mast-sub">RBI ¶85Y · 30-day post-sale feedback line</p>
+    <nav class="mast-nav" aria-label="Sections">
+      <a href="#line" data-jump>Line</a>
+      <a href="#ledger" data-jump>Ledger <span class="count" id="ledger-count">0</span></a>
+      <a href="/">Simple view</a>
+    </nav>
+    <div class="mast-meta">
+      <span class="tag" title="Every customer, policy and quote here is invented test data">Synthetic data</span>
+      <span class="tag" id="agent-tag">—</span>
+      <span class="clock mono" id="clock">--:--</span>
+    </div>
+  </header>
+
+  <main class="room" id="line">
+    <!-- 01 DOSSIER -->
+    <aside class="panel dossier" aria-labelledby="dossier-h">
+      <h2 class="eyebrow" id="dossier-h"><span>01</span> Dossier</h2>
+      <div class="filters" role="group" aria-label="Filter customers">
+        <button class="chip on" data-f="all">All</button>
+        <button class="chip" data-f="60">60+</button>
+        <button class="chip" data-f="75">75+</button>
+        <button class="chip" data-f="ULIP">ULIP</button>
+        <button class="chip" data-f="ANNUITY">Annuity</button>
+        <button class="chip" data-f="MUTUAL_FUND">MF</button>
+      </div>
+      <ol class="people" id="people" aria-label="Customers to call"></ol>
+
+      <div class="setup">
+        <div class="seg" role="radiogroup" aria-label="Agent">
+          <button role="radio" data-b="mock" aria-checked="true">Mock agent</button>
+          <button role="radio" data-b="gemini_live" aria-checked="false">Gemini Live</button>
+          <button role="radio" data-b="adk_live" aria-checked="false" title="WP1 voice agent: Gemini Live (direct engine; ADK engine with VOICE_ENGINE=adk)">Voice agent</button>
+        </div>
+        <label class="pacing">
+          <span class="pacing-h"><span>Senior pacing</span><b class="mono"><span id="silence-v">1200</span> ms</b></span>
+          <input type="range" id="silence" min="500" max="2500" step="100" value="1200"
+                 aria-describedby="pacing-help">
+          <span class="pacing-scale mono" aria-hidden="true"><span>brisk</span><span>patient</span></span>
+          <small id="pacing-help">How long the agent waits after the customer goes quiet.</small>
+        </label>
+      </div>
+    </aside>
+
+    <!-- 02 LINE -->
+    <section class="panel stage" aria-labelledby="stage-h">
+      <h2 class="eyebrow stage-eyebrow" id="stage-h"><span>02</span> Line</h2>
+      <div class="stage-top">
+        <div class="who" id="who">
+          <span class="who-name">Pick a customer</span>
+          <span class="who-meta mono">—</span>
+        </div>
+        <div class="timer mono" id="timer" aria-label="Call duration">00:00</div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="orb" aria-hidden="true"></canvas>
+        <div class="levels" aria-hidden="true">
+          <div class="lvl cust"><i id="lvl-cust"></i><span>customer</span></div>
+          <div class="lvl agent"><i id="lvl-agent"></i><span>agent</span></div>
+        </div>
+        <div class="ticker mono" id="ticker" aria-live="polite"></div>
+      </div>
+
+      <ol class="rail" id="rail" aria-label="Call steps">
+        <li data-s="DISCLOSURE"><b>AI disclosure</b></li>
+        <li data-s="IDENTITY"><b>Soft ID</b></li>
+        <li data-s="DISCOVERY"><b>What were you told?</b></li>
+        <li data-s="CORRECTION"><b>Correction</b></li>
+        <li data-s="TEACH_BACK"><b>Teach-back</b></li>
+        <li data-s="CLOSE"><b>Close</b></li>
+        <span class="rail-fill" id="rail-fill" aria-hidden="true"></span>
+      </ol>
+
+      <div class="captions" id="captions" aria-live="polite">
+        <p class="cap hint">Choose someone from the dossier, then place the call. Speak as the customer —
+          interrupt whenever you like.</p>
+      </div>
+
+      <div class="stage-foot">
+        <button class="call" id="call" aria-describedby="call-help">
+          <span class="call-ring" aria-hidden="true"></span>
+          <span class="call-label">Place call</span>
+        </button>
+        <button class="ghost" id="transcript-btn" aria-expanded="false" aria-controls="transcript">Transcript</button>
+        <small id="call-help" class="mono">space</small>
+      </div>
+
+      <div class="transcript" id="transcript" hidden>
+        <div class="transcript-h"><h3>Transcript</h3><button class="ghost" id="transcript-close">Close</button></div>
+        <ol id="transcript-list"></ol>
+      </div>
+
+      <div class="verdict" id="verdict" hidden role="dialog" aria-labelledby="verdict-stamp">
+        <div class="stamp" id="verdict-stamp"></div>
+        <dl class="verdict-meta" id="verdict-meta"></dl>
+        <div class="verdict-quotes" id="verdict-quotes"></div>
+        <div class="verdict-actions">
+          <button class="ghost" id="verdict-case">Open case</button>
+          <button class="ghost" id="verdict-close">Next call</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 INSTRUMENTS -->
+    <aside class="panel instruments" aria-labelledby="inst-h">
+      <h2 class="eyebrow" id="inst-h"><span>03</span> Instruments</h2>
+      <div class="readout">
+        <span class="readout-l">Response time · p50</span>
+        <span class="readout-n mono"><b id="p50">—</b><small>ms</small></span>
+        <span class="readout-sub mono">p95 <b id="p95">—</b> · turns <b id="nturns">0</b></span>
+      </div>
+      <div class="clock-toggle seg small" role="radiogroup" aria-label="Clock">
+        <button role="radio" data-c="browser" aria-checked="true">Browser clock</button>
+        <button role="radio" data-c="server" aria-checked="false">Bridge clock</button>
+      </div>
+      <div class="seismo" id="seismo" role="img" aria-label="Response time per turn"></div>
+      <p class="fine">End of customer speech → first agent audio. Browser clock includes the network hop.</p>
+
+      <dl class="gauges mono">
+        <div><dt>tokens in</dt><dd id="tok-in">—</dd></div>
+        <div><dt>tokens out</dt><dd id="tok-out">—</dd></div>
+        <div><dt>barge-ins</dt><dd id="barges">0</dd></div>
+        <div><dt>tools</dt><dd id="ntools">0</dd></div>
+      </dl>
+
+      <h3 class="eyebrow small">Recent calls</h3>
+      <ol class="recent" id="recent"></ol>
+    </aside>
+  </main>
+
+  <!-- 04 LEDGER -->
+  <section class="ledger" id="ledger" aria-labelledby="ledger-h">
+    <header class="ledger-h">
+      <h2 class="eyebrow" id="ledger-h"><span>04</span> Ledger</h2>
+      <p class="fine">Cases for officers outside sales. Read-only here — decisions are made in the Planner
+        (Gemini Enterprise / <code>adk web</code>); the model never approves.</p>
+    </header>
+    <div class="board">
+      <div class="col" data-col="flagged"><h3>Flagged <span class="mono" data-n></span></h3><ol></ol></div>
+      <div class="col" data-col="officer_review"><h3>In review <span class="mono" data-n></span></h3><ol></ol></div>
+      <div class="col" data-col="decided"><h3>Decided <span class="mono" data-n></span></h3><ol></ol></div>
+    </div>
+  </section>
+
+  <div class="sheet-scrim" id="scrim" hidden></div>
+  <aside class="sheet" id="sheet" hidden aria-labelledby="sheet-h" role="dialog">
+    <button class="ghost sheet-x" id="sheet-x" aria-label="Close case">Close</button>
+    <div id="sheet-body"></div>
+  </aside>
+
+  <div class="tip mono" id="tip" role="tooltip" hidden></div>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

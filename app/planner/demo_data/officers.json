@@ -1,0 +1,9 @@
+{
+  "_note": "SYNTHETIC demo officers. 'login' is matched against the signed-in user id (Gemini Enterprise / ADK session user). Only teams independent of sales may decide cases (RBI para 85Y independence).",
+  "officers": [
+    {"officer_id": "OFF-301", "name": "Anita Desai", "team": "service_quality", "login": "anita.desai@demo-bank.example", "can_decide": true},
+    {"officer_id": "OFF-302", "name": "Farhan Qureshi", "team": "compliance", "login": "farhan.qureshi@demo-bank.example", "can_decide": true},
+    {"officer_id": "OFF-401", "name": "Ravi Menon", "team": "service_quality", "login": "ravi.menon@demo-bank.example", "can_decide": false},
+    {"officer_id": "RM-1101", "name": "Sales RM (Dadar)", "team": "sales", "login": "rm1101@demo-bank.example", "can_decide": false}
+  ]
+}

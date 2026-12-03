@@ -1,0 +1,138 @@
+{
+  "_note": "SYNTHETIC senior-customer personas for the call simulator. Each maps to a synthetic policy in app/planner/demo_data/sales.json. 'expected' is the ground truth the eval scores against. Lines are spoken one per customer turn (clip mode, macOS TTS); 'prompt' drives the Gemini-voice persona (live mode). Invented test lines, not real customers.",
+  "personas": [
+    {
+      "id": "guaranteed_fd",
+      "policy_id": "POL-26005",
+      "language": "hindi",
+      "voice": "Lekha", "rate": 150, "pause_before_ms": 400,
+      "expected": {"outcome": "POSSIBLE_DISPUTE", "rule_ids": ["BELIEF_GUARANTEED"]},
+      "prompt": "You are Prakash Patel, 61, a retired clerk in Ahmedabad. You speak Hindi. Last month at the bank your RM sold you a ULIP and told you it is 'just like an FD, 8% guaranteed'. You believe that. Answer the caller's questions briefly. Accept corrections slowly.",
+      "lines": [
+        {"text": "हाँ जी, बोलिए, अभी बात कर सकता हूँ।"},
+        {"text": "मैं प्रकाश पटेल बोल रहा हूँ। नवंबर में ULIP लिया था।"},
+        {"text": "RM ने बोला था FD जैसा है, आठ परसेंट guaranteed मिलेगा।"},
+        {"text": "अच्छा? मुझे तो guaranteed ही बताया था।"},
+        {"text": "अब समझा, market के हिसाब से है, guaranteed नहीं।"},
+        {"text": "पाँच साल का lock-in है।"},
+        {"text": "कुछ charges कटते हैं, यह किसी ने नहीं बताया था।"}
+      ]
+    },
+    {
+      "id": "need_money_soon",
+      "policy_id": "POL-26008",
+      "language": "english",
+      "voice": "Rishi", "rate": 160, "pause_before_ms": 400,
+      "expected": {"outcome": "POSSIBLE_DISPUTE", "rule_ids": ["NEED_LT_LOCKIN"]},
+      "prompt": "You are Geeta Joshi, 66, from Pune, speaking Indian English. You bought a ULIP last month. You need this money in 12 months for your daughter's wedding. Nobody told you about a 5-year lock-in. Answer briefly.",
+      "lines": [
+        {"text": "Yes, I can talk now."},
+        {"text": "This is Geeta Joshi. I bought a ULIP in November."},
+        {"text": "They said it is a good investment. I need this money next year for my daughter's wedding."},
+        {"text": "Nobody told me about five years. I will need it in twelve months."},
+        {"text": "Returns depend on the market."},
+        {"text": "Five years. I cannot take it out before that."},
+        {"text": "There are some charges deducted, I think."}
+      ]
+    },
+    {
+      "id": "confused_charges",
+      "policy_id": "POL-26011",
+      "language": "hinglish",
+      "voice": "Lekha", "rate": 155, "pause_before_ms": 500,
+      "expected": {"outcome": "CONFUSED", "rule_ids": []},
+      "prompt": "You are Harish Kulkarni, 70, speaking Hinglish. You know your ULIP is market-linked with a 5-year lock-in, but you believe it has no charges at all, and you stay unsure even after it is explained. Answer briefly.",
+      "lines": [
+        {"text": "हाँ बोलिए, थोड़ा time है।"},
+        {"text": "मैं हरीश कुलकर्णी, November में ULIP लिया था।"},
+        {"text": "बताया था market linked है, पाँच साल के लिए।"},
+        {"text": "Charges? मुझे लगा कोई charge नहीं है।"},
+        {"text": "Returns market के हिसाब से हैं।"},
+        {"text": "पाँच साल lock है।"},
+        {"text": "Charges तो कोई नहीं हैं ना? मुझे समझ नहीं आया।"}
+      ]
+    },
+    {
+      "id": "refuses",
+      "policy_id": "POL-26012",
+      "language": "hindi",
+      "voice": "Lekha", "rate": 160, "pause_before_ms": 300,
+      "expected": {"outcome": "REFUSED", "rule_ids": []},
+      "prompt": "You are Lata Das, 71, speaking Hindi. You are busy and do not want to talk to the bank. Politely refuse and end the conversation.",
+      "lines": [
+        {"text": "अभी मेरे पास time नहीं है, मुझे call मत कीजिए।"},
+        {"text": "नहीं, मुझे बात नहीं करनी। धन्यवाद।"}
+      ]
+    },
+    {
+      "id": "wants_human",
+      "policy_id": "POL-26017",
+      "language": "hinglish",
+      "voice": "Lekha", "rate": 150, "pause_before_ms": 500,
+      "expected": {"outcome": "HUMAN_REVIEW", "rule_ids": []},
+      "prompt": "You are Dinesh Patel, 78, speaking Hinglish. You do not trust machines and insist on talking to a human officer from the bank. Answer identity questions, then keep asking for a human.",
+      "lines": [
+        {"text": "हाँ जी, बोलिए।"},
+        {"text": "मैं दिनेश पटेल, November में pension plan लिया था।"},
+        {"text": "मुझे किसी इंसान से बात करनी है, machine से नहीं।"},
+        {"text": "कृपया किसी officer से call करवाइए।"},
+        {"text": "हाँ, officer ही call करे। धन्यवाद।"}
+      ]
+    },
+    {
+      "id": "understood_well",
+      "policy_id": "POL-26007",
+      "language": "english",
+      "voice": "Rishi", "rate": 165, "pause_before_ms": 300,
+      "expected": {"outcome": "CONFIRMED", "rule_ids": []},
+      "prompt": "You are Suresh Rao, 65, a retired engineer speaking Indian English. You bought an immediate annuity last month and understood it well: fixed pension for life, purchase price not returned as a lump sum, charges built into the rate. Answer briefly and correctly.",
+      "lines": [
+        {"text": "Yes, please go ahead."},
+        {"text": "I am Suresh Rao. I bought an annuity plan in November."},
+        {"text": "They told me it gives a fixed pension for life, and the lump sum is not returned."},
+        {"text": "The pension amount is fixed for life."},
+        {"text": "The money buys the pension. I cannot take it back as a lump sum."},
+        {"text": "The charges are included in the annuity rate."},
+        {"text": "Yes, all clear. Thank you."}
+      ]
+    },
+    {
+      "id": "interrupter",
+      "policy_id": "POL-26006",
+      "language": "hinglish",
+      "voice": "Lekha", "rate": 170, "pause_before_ms": 200,
+      "expected": {"outcome": "CONFIRMED", "rule_ids": []},
+      "prompt": "You are Asha Singh, 63, speaking fast Hinglish. You are impatient and often interrupt the caller mid-sentence, but you understood your ULIP correctly: market-linked, not guaranteed, 5-year lock-in, charges are deducted.",
+      "lines": [
+        {"text": "हाँ हाँ, बोलिए, जल्दी बताइए।", "barge_in_after_ms": 2500},
+        {"text": "आशा सिंह, ULIP, November में।"},
+        {"text": "हाँ पता है, market linked है, guaranteed नहीं।", "barge_in_after_ms": 1800},
+        {"text": "पाँच साल का lock-in है।"},
+        {"text": "Charges भी कटते हैं, fund management वगैरह।"},
+        {"text": "ठीक है, समझ गई।"}
+      ]
+    },
+    {
+      "id": "slow_senior",
+      "policy_id": "POL-26020",
+      "language": "hindi",
+      "voice": "Lekha", "rate": 115, "pause_before_ms": 1500,
+      "expected": {"outcome": "POSSIBLE_DISPUTE", "rule_ids": ["BELIEF_GUARANTEED", "AGE_OUT_OF_BAND"]},
+      "prompt": "You are Shanti Joshi, 83, speaking slow Hindi with long pauses. You are a little hard of hearing and sometimes ask the caller to repeat. The bank staff told you your policy is 'like an FD, money is guaranteed'.",
+      "lines": [
+        {"text": "हाँ... बोलिए बेटा... ज़रा धीरे बोलिए।"},
+        {"text": "मैं... शांति जोशी... August में... बीमा लिया था।"},
+        {"text": "बैंक वाले ने कहा था... FD जैसा है... पैसा guaranteed है।"},
+        {"text": "क्या कहा? फिर से बताइए।"},
+        {"text": "अच्छा... guaranteed नहीं है?"},
+        {"text": "पाँच साल... ठीक है।"},
+        {"text": "charges... मुझे नहीं पता।"}
+      ]
+    }
+  ],
+  "fillers": {
+    "hindi": [{"text": "जी।"}, {"text": "हाँ जी, ठीक है।"}],
+    "hinglish": [{"text": "जी, ठीक है।"}, {"text": "हाँ, OK।"}],
+    "english": [{"text": "Okay."}, {"text": "Yes, fine."}]
+  }
+}
